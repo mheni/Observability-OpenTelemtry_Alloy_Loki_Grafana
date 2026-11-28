@@ -1,0 +1,49 @@
+// Grafana Alloy - atelier 03
+// Chemin des donnees : application Python -> otelcol.receiver.otlp -> batch -> Tempo (traces) / Loki (logs).
+
+logging {
+  level  = "info"
+  format = "logfmt"
+}
+
+// 1. Reception OTLP : gRPC sur 4317 et HTTP sur 4318.
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "0.0.0.0:4317"
+  }
+
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+
+  output {
+    traces = [otelcol.processor.batch.default.input]
+    logs   = [otelcol.processor.batch.default.input]
+  }
+}
+
+// 2. Regroupement des donnees avant l'envoi.
+otelcol.processor.batch "default" {
+  output {
+    traces = [otelcol.exporter.otlp.tempo.input]
+    logs   = [otelcol.exporter.otlphttp.loki.input]
+  }
+}
+
+// 3a. Les traces vont a Tempo, en OTLP/gRPC, sur le reseau Docker.
+otelcol.exporter.otlp "tempo" {
+  client {
+    endpoint = "tempo:4317"
+
+    tls {
+      insecure = true
+    }
+  }
+}
+
+// 3b. Les logs OTLP vont a l'endpoint natif de Loki (prepare pour les ateliers suivants).
+otelcol.exporter.otlphttp "loki" {
+  client {
+    endpoint = "http://loki:3100/otlp"
+  }
+}

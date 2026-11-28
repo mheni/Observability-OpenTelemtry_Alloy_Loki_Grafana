@@ -1,0 +1,9 @@
+# Installation reproductible de l'atelier 03 (voir le chapitre 4 du support).
+# Les cinq paquets des diapositives du formateur, sans epinglage exact : pip choisit un jeu
+# coherent. api, sdk et exporter doivent partager la meme version ; l'instrumentation Flask
+# (version 0.XXb) impose le jeu correspondant via ses dependances.
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-instrumentation-flask
+Flask
