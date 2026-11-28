@@ -1,4 +1,4 @@
-# Atelier 01 — OpenTelemetry : installer Alloy, Loki et Grafana, puis tester un pipeline OTLP
+# Atelier 01 et 02 — OpenTelemetry : installer Alloy, Loki et Grafana, puis tester un pipeline OTLP
 
 > Ubuntu 24.04 LTS — installation native.
 > Parcours principal : HTTP local, sans certificat ni authentification applicative.
@@ -68,7 +68,7 @@ Conserver le tunnel ouvert, puis ouvrir `http://localhost:3000` dans le navigate
 
 ---
 
-# A — Installer Grafana, Loki et Alloy
+# A ATELIER 01— Installer Grafana, Loki et Alloy
 
 ## A1 — Ajouter le dépôt Grafana et installer les trois paquets
 
@@ -249,7 +249,7 @@ L'URL de la source de données est la racine de Loki, pas `/loki/api/v1/push`. S
 
 ---
 
-# B — Configurer Alloy pour recevoir OpenTelemetry
+# B ATELIER 02— Configurer Alloy pour recevoir OpenTelemetry
 
 ## B1 — Comprendre les trois composants
 
@@ -640,8 +640,3 @@ Redémarrer `grafana-server`. Sur une installation neuve, utiliser les identifia
 
 ---
 
-# Portée de ce document
-
-Ce support a été construit à partir de l'Atelier 01, dont il reprend les étapes Grafana, Loki et Alloy, en retirant Elasticsearch, Kibana et Logstash. Dans l'Atelier 01 d'origine, la section Alloy est écrite pour lire un fichier `access_log` ; elle est remplacée ici par un pipeline OpenTelemetry.
-
-Les commandes d'installation, la configuration d'Alloy, les payloads OTLP et le script Python n'ont pas été exécutés sur une VM Ubuntu pendant la rédaction. Le script Python et le JSON ont été contrôlés syntaxiquement. Les noms de métadonnées structurées et les valeurs de comptage doivent être confirmés sur votre propre installation, car ils dépendent des versions de Loki et d'Alloy.
