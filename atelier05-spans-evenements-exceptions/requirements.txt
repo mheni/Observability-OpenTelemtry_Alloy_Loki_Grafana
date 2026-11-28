@@ -1,0 +1,6 @@
+# Memes cinq paquets que les ateliers 03 et 04.
+opentelemetry-api
+opentelemetry-sdk
+opentelemetry-exporter-otlp-proto-grpc
+opentelemetry-instrumentation-flask
+Flask

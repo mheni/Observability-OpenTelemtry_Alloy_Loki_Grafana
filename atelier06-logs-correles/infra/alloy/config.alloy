@@ -1,0 +1,92 @@
+// Grafana Alloy - atelier 06
+// Chemin A : application -> OTLP -> batch -> Tempo (traces) et Loki /otlp (logs).
+// Chemin B : fichier JSON ecrit par l'application -> loki.source.file -> loki.process -> Loki.
+
+logging {
+  level  = "info"
+  format = "logfmt"
+}
+
+// ---------------------------------------------------------------- chemin A
+otelcol.receiver.otlp "default" {
+  grpc {
+    endpoint = "0.0.0.0:4317"
+  }
+
+  http {
+    endpoint = "0.0.0.0:4318"
+  }
+
+  output {
+    traces = [otelcol.processor.batch.default.input]
+    logs   = [otelcol.processor.batch.default.input]
+  }
+}
+
+otelcol.processor.batch "default" {
+  output {
+    traces = [otelcol.exporter.otlp.tempo.input]
+    logs   = [otelcol.exporter.otlphttp.loki.input]
+  }
+}
+
+otelcol.exporter.otlp "tempo" {
+  client {
+    endpoint = "tempo:4317"
+
+    tls {
+      insecure = true
+    }
+  }
+}
+
+otelcol.exporter.otlphttp "loki" {
+  client {
+    endpoint = "http://loki:3100/otlp"
+  }
+}
+
+// ---------------------------------------------------------------- chemin B
+local.file_match "journaux_app" {
+  path_targets = [{
+    "__path__"     = "/var/log/app/*.jsonl",
+    "job"          = "atelier06-fichier",
+    "service_name" = "atelier06-flask-fichier",
+  }]
+}
+
+loki.source.file "journaux_app" {
+  targets    = local.file_match.journaux_app.targets
+  forward_to = [loki.process.journaux_app.receiver]
+}
+
+loki.process "journaux_app" {
+  stage.json {
+    expressions = {
+      niveau   = "level",
+      trace_id = "trace_id",
+      span_id  = "span_id",
+    }
+  }
+
+  stage.labels {
+    values = {
+      niveau = "",
+    }
+  }
+
+  stage.structured_metadata {
+    values = {
+      trace_id = "",
+      span_id  = "",
+    }
+  }
+
+  forward_to = [loki.write.local.receiver]
+}
+
+loki.write "local" {
+  endpoint {
+    url = "http://loki:3100/loki/api/v1/push"
+  }
+}

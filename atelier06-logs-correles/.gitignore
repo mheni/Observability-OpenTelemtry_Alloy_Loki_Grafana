@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+*.pyc
+requirements.lock.txt
+logs/*.jsonl
