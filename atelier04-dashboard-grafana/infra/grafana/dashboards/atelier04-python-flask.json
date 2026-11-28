@@ -1,0 +1,1677 @@
+{
+  "uid": "atelier04-python-flask",
+  "title": "Atelier 04 - Observabilite Python / Flask (Tempo)",
+  "tags": [
+    "atelier04",
+    "opentelemetry",
+    "tempo",
+    "traceql"
+  ],
+  "timezone": "browser",
+  "editable": true,
+  "graphTooltip": 1,
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "30s",
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "description": "Dashboard dynamique construit depuis les traces de l'atelier 03 (Python, Flask, Tempo).",
+  "annotations": {
+    "list": []
+  },
+  "links": [
+    {
+      "title": "Explore (Tempo)",
+      "type": "link",
+      "icon": "external link",
+      "url": "/explore",
+      "targetBlank": true
+    }
+  ],
+  "templating": {
+    "list": [
+      {
+        "type": "custom",
+        "name": "service",
+        "label": "Service",
+        "description": "Services instrumentes. Plusieurs choix possibles ; All = tous.",
+        "hide": 0,
+        "query": "atelier03-flask,atelier03-demo",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "atelier03-flask",
+            "value": "atelier03-flask"
+          },
+          {
+            "selected": false,
+            "text": "atelier03-demo",
+            "value": "atelier03-demo"
+          }
+        ],
+        "skipUrlSync": false,
+        "allValue": ".*"
+      },
+      {
+        "type": "custom",
+        "name": "route",
+        "label": "Route HTTP",
+        "description": "Route Flask (attribut app.http.route). Concerne les panneaux HTTP.",
+        "hide": 0,
+        "query": "/,/health,/clients,/clients/<int:client_id>,/commandes,/commandes/<int:commande_id>,/simuler/erreur,/simuler/lent,inconnue",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "/",
+            "value": "/"
+          },
+          {
+            "selected": false,
+            "text": "/health",
+            "value": "/health"
+          },
+          {
+            "selected": false,
+            "text": "/clients",
+            "value": "/clients"
+          },
+          {
+            "selected": false,
+            "text": "/clients/<int:client_id>",
+            "value": "/clients/<int:client_id>"
+          },
+          {
+            "selected": false,
+            "text": "/commandes",
+            "value": "/commandes"
+          },
+          {
+            "selected": false,
+            "text": "/commandes/<int:commande_id>",
+            "value": "/commandes/<int:commande_id>"
+          },
+          {
+            "selected": false,
+            "text": "/simuler/erreur",
+            "value": "/simuler/erreur"
+          },
+          {
+            "selected": false,
+            "text": "/simuler/lent",
+            "value": "/simuler/lent"
+          },
+          {
+            "selected": false,
+            "text": "inconnue",
+            "value": "inconnue"
+          }
+        ],
+        "skipUrlSync": false,
+        "allValue": ".*"
+      },
+      {
+        "type": "custom",
+        "name": "operation",
+        "label": "Operation metier",
+        "description": "Nom du span metier. Concerne les panneaux de la section metier.",
+        "hide": 0,
+        "query": "lister_clients,recuperer_client,rechercher_client,creer_client,valider_client,verifier_unicite_email,enregistrer_client,lister_commandes,recuperer_commande,rechercher_commande,verifier_statut,calculer_montant,creer_commande,valider_commande_entree,verifier_client_actif,enregistrer_commande,commande_traitement,reception_commande,verifier_stock,calculer_total,valider_commande",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "lister_clients",
+            "value": "lister_clients"
+          },
+          {
+            "selected": false,
+            "text": "recuperer_client",
+            "value": "recuperer_client"
+          },
+          {
+            "selected": false,
+            "text": "rechercher_client",
+            "value": "rechercher_client"
+          },
+          {
+            "selected": false,
+            "text": "creer_client",
+            "value": "creer_client"
+          },
+          {
+            "selected": false,
+            "text": "valider_client",
+            "value": "valider_client"
+          },
+          {
+            "selected": false,
+            "text": "verifier_unicite_email",
+            "value": "verifier_unicite_email"
+          },
+          {
+            "selected": false,
+            "text": "enregistrer_client",
+            "value": "enregistrer_client"
+          },
+          {
+            "selected": false,
+            "text": "lister_commandes",
+            "value": "lister_commandes"
+          },
+          {
+            "selected": false,
+            "text": "recuperer_commande",
+            "value": "recuperer_commande"
+          },
+          {
+            "selected": false,
+            "text": "rechercher_commande",
+            "value": "rechercher_commande"
+          },
+          {
+            "selected": false,
+            "text": "verifier_statut",
+            "value": "verifier_statut"
+          },
+          {
+            "selected": false,
+            "text": "calculer_montant",
+            "value": "calculer_montant"
+          },
+          {
+            "selected": false,
+            "text": "creer_commande",
+            "value": "creer_commande"
+          },
+          {
+            "selected": false,
+            "text": "valider_commande_entree",
+            "value": "valider_commande_entree"
+          },
+          {
+            "selected": false,
+            "text": "verifier_client_actif",
+            "value": "verifier_client_actif"
+          },
+          {
+            "selected": false,
+            "text": "enregistrer_commande",
+            "value": "enregistrer_commande"
+          },
+          {
+            "selected": false,
+            "text": "commande_traitement",
+            "value": "commande_traitement"
+          },
+          {
+            "selected": false,
+            "text": "reception_commande",
+            "value": "reception_commande"
+          },
+          {
+            "selected": false,
+            "text": "verifier_stock",
+            "value": "verifier_stock"
+          },
+          {
+            "selected": false,
+            "text": "calculer_total",
+            "value": "calculer_total"
+          },
+          {
+            "selected": false,
+            "text": "valider_commande",
+            "value": "valider_commande"
+          }
+        ],
+        "skipUrlSync": false,
+        "allValue": ".*"
+      },
+      {
+        "type": "custom",
+        "name": "type_commande",
+        "label": "Type de commande",
+        "description": "Attribut commande.type du programme de traitement de commande.",
+        "hide": 0,
+        "query": "standard,express",
+        "multi": true,
+        "includeAll": true,
+        "current": {
+          "selected": true,
+          "text": [
+            "All"
+          ],
+          "value": [
+            "$__all"
+          ]
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "All",
+            "value": "$__all"
+          },
+          {
+            "selected": false,
+            "text": "standard",
+            "value": "standard"
+          },
+          {
+            "selected": false,
+            "text": "express",
+            "value": "express"
+          }
+        ],
+        "skipUrlSync": false,
+        "allValue": ".*"
+      },
+      {
+        "type": "custom",
+        "name": "statut_min",
+        "label": "Code HTTP minimal",
+        "description": "0 = toutes les reponses ; 400 = erreurs client et serveur ; 500 = erreurs serveur.",
+        "hide": 0,
+        "query": "0,400,500",
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "selected": true,
+          "text": "0",
+          "value": "0"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "0",
+            "value": "0"
+          },
+          {
+            "selected": false,
+            "text": "400",
+            "value": "400"
+          },
+          {
+            "selected": false,
+            "text": "500",
+            "value": "500"
+          }
+        ],
+        "skipUrlSync": false
+      },
+      {
+        "type": "custom",
+        "name": "duree_min",
+        "label": "Duree minimale",
+        "description": "Ne garde que les spans plus longs que cette duree.",
+        "hide": 0,
+        "query": "0ms,50ms,100ms,200ms,500ms",
+        "multi": false,
+        "includeAll": false,
+        "current": {
+          "selected": true,
+          "text": "0ms",
+          "value": "0ms"
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "0ms",
+            "value": "0ms"
+          },
+          {
+            "selected": false,
+            "text": "50ms",
+            "value": "50ms"
+          },
+          {
+            "selected": false,
+            "text": "100ms",
+            "value": "100ms"
+          },
+          {
+            "selected": false,
+            "text": "200ms",
+            "value": "200ms"
+          },
+          {
+            "selected": false,
+            "text": "500ms",
+            "value": "500ms"
+          }
+        ],
+        "skipUrlSync": false
+      },
+      {
+        "type": "textbox",
+        "name": "trace_id",
+        "label": "Trace ID",
+        "description": "Coller un identifiant de trace (en-tete X-Trace-Id) pour l'afficher en bas du dashboard.",
+        "hide": 0,
+        "query": "",
+        "current": {
+          "selected": false,
+          "text": "",
+          "value": ""
+        },
+        "options": [
+          {
+            "selected": true,
+            "text": "",
+            "value": ""
+          }
+        ],
+        "skipUrlSync": false
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Guide",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "text",
+      "title": "Guide de lecture",
+      "options": {
+        "mode": "markdown",
+        "content": "**Comment lire ce dashboard**\n\n- Les **variables** en haut filtrent les requetes : service, route, operation metier, type de commande, code HTTP minimal, duree minimale.\n- Les panneaux de **debit, d'erreurs et de latence** sont des *metriques calculees a la volee a partir des traces* (TraceQL metrics) : `rate()`, `quantile_over_time()`...\n- Le panneau **Latence p95 par operation** est *repete* pour chaque service selectionne.\n- Les **tableaux de traces** listent des traces reelles : cliquer un identifiant ouvre la trace.\n- Pour examiner une trace ici meme, coller son identifiant (en-tete `X-Trace-Id`) dans la variable **Trace ID**.\n- Fenetre de temps : 3 heures au maximum pour les panneaux de metriques.\n"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "id": 2,
+      "gridPos": {
+        "x": 0,
+        "y": 1,
+        "w": 24,
+        "h": 5
+      }
+    },
+    {
+      "id": 3,
+      "type": "row",
+      "title": "Vue d'ensemble HTTP (service Flask)",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Requetes HTTP / s",
+      "description": "Debit de spans serveur correspondant aux filtres.",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | rate()",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 4,
+      "gridPos": {
+        "x": 0,
+        "y": 7,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Erreurs serveur (5xx) / s",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= 500 } | rate()",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 0.001
+              }
+            ]
+          },
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 5,
+      "gridPos": {
+        "x": 4,
+        "y": 7,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Erreurs client (4xx) / s",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= 400 && span.app.http.status_code < 500 } | rate()",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.05
+              }
+            ]
+          },
+          "decimals": 2
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 6,
+      "gridPos": {
+        "x": 8,
+        "y": 7,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Latence p50",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | quantile_over_time(duration, .5)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 7,
+      "gridPos": {
+        "x": 12,
+        "y": 7,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Latence p95",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | quantile_over_time(duration, .95)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.2
+              },
+              {
+                "color": "red",
+                "value": 0.5
+              }
+            ]
+          },
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "mean"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 8,
+      "gridPos": {
+        "x": 16,
+        "y": 7,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Latence max",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | max_over_time(duration)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "decimals": 3
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "max"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 9,
+      "gridPos": {
+        "x": 20,
+        "y": 7,
+        "w": 4,
+        "h": 4
+      }
+    },
+    {
+      "id": 10,
+      "type": "row",
+      "title": "Trafic HTTP par route et par code",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Debit par route (req/s)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | rate() by (span.app.http.route)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 11,
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Debit par code HTTP (req/s)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | rate() by (span.app.http.status_code)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 12,
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Latence p95 par route",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= ${statut_min} && duration >= ${duree_min} } | quantile_over_time(duration, .95) by (span.app.http.route)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 13,
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Erreurs (code >= 400) par route (req/s)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = server && span.app.http.route =~ \"${route:pipe}\" && span.app.http.status_code >= 400 } | rate() by (span.app.http.route)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 14,
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 15,
+      "type": "row",
+      "title": "Traitements metier (spans internes)",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 28,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Latence p95 par operation - ${service}",
+      "description": "Panneau repete pour chaque service selectionne.",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = internal && name =~ \"${operation:pipe}\" && duration >= ${duree_min} } | quantile_over_time(duration, .95) by (name)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "repeat": "service",
+      "repeatDirection": "h",
+      "maxPerRow": 2,
+      "id": 16,
+      "gridPos": {
+        "x": 0,
+        "y": 29,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 17,
+      "type": "row",
+      "title": "Operations et commandes",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 37,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Appels par operation (par seconde)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = internal && name =~ \"${operation:pipe}\" } | rate() by (name)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ops",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 18,
+      "gridPos": {
+        "x": 0,
+        "y": 38,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Commandes traitees par type (programme demo)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name = \"atelier03-demo\" && name = \"commande_traitement\" && span.commande.type =~ \"${type_commande:pipe}\" } | count_over_time() by (span.commande.type)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 40,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 19,
+      "gridPos": {
+        "x": 12,
+        "y": 38,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Montant moyen par type de commande",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name = \"atelier03-demo\" && name = \"commande_traitement\" && span.commande.type =~ \"${type_commande:pipe}\" } | avg_over_time(span.commande.montant) by (span.commande.type)",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "currencyEUR",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": [
+            "mean",
+            "max"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "id": 20,
+      "gridPos": {
+        "x": 0,
+        "y": 46,
+        "w": 16,
+        "h": 8
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Commandes refusees (stock)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name = \"atelier03-demo\" && name = \"commande_traitement\" && status = error } | count_over_time()",
+          "metricsQueryType": "range",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "red",
+                "value": 1
+              }
+            ]
+          },
+          "decimals": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "sum"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "area",
+        "textMode": "auto",
+        "justifyMode": "auto"
+      },
+      "id": 21,
+      "gridPos": {
+        "x": 16,
+        "y": 46,
+        "w": 8,
+        "h": 8
+      }
+    },
+    {
+      "id": 22,
+      "type": "row",
+      "title": "Traces a examiner",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 54,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "table",
+      "title": "Traces recentes",
+      "description": "Cliquer l'identifiant pour ouvrir la trace.",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && duration >= ${duree_min} }",
+          "tableType": "traces",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 23,
+      "gridPos": {
+        "x": 0,
+        "y": 55,
+        "w": 24,
+        "h": 8
+      }
+    },
+    {
+      "type": "table",
+      "title": "Traces en erreur",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && status = error }",
+          "tableType": "traces",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 24,
+      "gridPos": {
+        "x": 0,
+        "y": 63,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "type": "table",
+      "title": "Spans metier les plus lents (> 100 ms)",
+      "description": "",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "{ resource.service.name =~ \"${service:pipe}\" && kind = internal && duration > 100ms }",
+          "tableType": "spans",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm"
+      },
+      "id": 25,
+      "gridPos": {
+        "x": 12,
+        "y": 63,
+        "w": 12,
+        "h": 8
+      }
+    },
+    {
+      "id": 26,
+      "type": "row",
+      "title": "Investigation d'une trace",
+      "collapsed": false,
+      "panels": [],
+      "gridPos": {
+        "x": 0,
+        "y": 71,
+        "w": 24,
+        "h": 1
+      }
+    },
+    {
+      "type": "traces",
+      "title": "Trace selectionnee (variable Trace ID)",
+      "description": "Renseigner la variable Trace ID avec l'identifiant d'une trace, par exemple celui de l'en-tete X-Trace-Id.",
+      "datasource": {
+        "type": "tempo",
+        "uid": "tempo"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "tempo",
+            "uid": "tempo"
+          },
+          "refId": "A",
+          "queryType": "traceql",
+          "query": "${trace_id}",
+          "limit": 20,
+          "filters": []
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {},
+      "id": 27,
+      "gridPos": {
+        "x": 0,
+        "y": 72,
+        "w": 24,
+        "h": 14
+      }
+    }
+  ]
+}
