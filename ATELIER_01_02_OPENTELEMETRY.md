@@ -143,6 +143,8 @@ YAML
 
 sudo chown root:loki /etc/loki-formation/loki.yml
 sudo chmod 640 /etc/loki-formation/loki.yml
+sudo groupadd --system loki
+sudo usermod -g loki loki
 ```
 
 | Élément | Rôle |
