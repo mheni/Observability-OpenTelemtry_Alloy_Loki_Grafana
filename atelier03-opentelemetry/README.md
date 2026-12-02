@@ -104,7 +104,7 @@ python scripts/02_verifier_installation.py
 
 ### Étape 4 — Comprendre `telemetry.py` (chapitre 5)
 
-1. Lisez `docs/reference/telemetry_formateur.py` : c'est le code du formateur, non modifié.
+1. Lisez `docs/reference/telemetry_formateur.py`
 2. Lisez `app/telemetry.py` : la version améliorée.
 3. Lisez le tableau des différences au 5.5 du support.
 
