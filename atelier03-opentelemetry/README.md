@@ -11,7 +11,6 @@
 | 2 | `ATELIER_03_OPENTELEMETRY_PYTHON_FLASK.md` | Le support : concepts, code expliqué, commandes, résultats attendus, exercices et corrigés |
 | 3 | `scripts/00_verifier_prerequis.sh` | Premier fichier à **exécuter**, il ne modifie rien |
 
-À ne pas ouvrir avant d'avoir tenté les exercices : le dossier `exercices/corriges/` et le chapitre 14 du support (corrections).
 
 ## 2. Ce que l'atelier vous apprend
 
