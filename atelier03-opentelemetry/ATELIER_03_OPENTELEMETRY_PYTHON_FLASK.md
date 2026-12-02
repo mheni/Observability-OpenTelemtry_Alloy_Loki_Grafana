@@ -56,9 +56,6 @@ atelier03-opentelemetry/
 - Les sorties montrées sont des exemples illustratifs : les identifiants de trace, les dates et les durées seront différents chez vous.
 - Un bloc **Interpréter** explique comment lire un résultat. Ne passez pas à l'étape suivante sans l'avoir lu.
 
-### État des vérifications de ce support
-
-Les fichiers ont été vérifiés syntaxiquement et par des tests partiels. L'installation réelle des bibliothèques OpenTelemetry, le démarrage de Docker et le test de bout en bout n'ont pas pu être exécutés lors de la rédaction. La liste exacte de ce qui a été exécuté et de ce qui ne l'a pas été se trouve au chapitre 15. Le test de bout en bout sera votre premier contrôle.
 
 ---
 
