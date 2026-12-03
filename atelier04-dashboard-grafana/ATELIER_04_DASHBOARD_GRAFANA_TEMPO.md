@@ -9,8 +9,6 @@
 | Système | Ubuntu 24.04, Python 3.12, Docker Engine, Docker Compose V2 |
 | Pile | Grafana Alloy, Tempo 2.9, Loki, Grafana 12 (conteneurs), mêmes versions que les ateliers 03 et 04 |
 | Résultat | Un dashboard Grafana **construit par vous dans l'interface** : 8 variables, 20 panneaux, un panneau répété, des tableaux de traces et un panneau d'investigation |
-| Différence avec l'atelier 04 | L'atelier 04 générait le dashboard par un programme Python et le provisionnait automatiquement. L'atelier 04 bis supprime ce programme : vous créez les variables et les panneaux **un par un**, dans Grafana |
-
 ### Objectifs
 
 À la fin de l'atelier, vous saurez :
@@ -22,10 +20,6 @@
 5. Contrôler chaque panneau avec le **Query inspector** et avec Explore.
 6. Injecter volontairement un incident (erreurs, lenteurs) et le diagnostiquer du dashboard jusqu'au span fautif.
 7. Sauvegarder, exporter et réimporter un dashboard, et mesurer la différence avec l'approche « dashboard as code ».
-
-### Ce que cet atelier reprend de l'atelier 04
-
-L'atelier 04 bis repart de l'**archive de l'atelier 04** (code Flask modifié, scripts de trafic et de vérification, pile Docker avec métriques TraceQL). Il en retire tout ce qui concernait la génération du dashboard (chapitre 4) et remplace la partie « dashboard comme du code » par les chapitres 6 et 7.
 
 ### Arborescence utile
 
@@ -126,7 +120,6 @@ Un dashboard Grafana est un document JSON, que l'interface construit pour vous :
 
 **Conséquence importante** : sans provisionnement, un dashboard vit dans le volume de Grafana. `docker compose down --volumes` (ou `scripts/arreter_pile.sh --supprimer-donnees`) le supprime. **Exportez votre dashboard en JSON avant** (chapitre 7, 7.22).
 
-L'atelier 04 montrait l'autre approche : un générateur produit le JSON, que Grafana charge au démarrage. Elle est reproductible et versionnable, mais cache le travail de construction ; l'approche manuelle fait comprendre chaque champ avant de l'automatiser.
 
 ### 1.5 Une note sur les versions
 
