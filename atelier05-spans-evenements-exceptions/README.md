@@ -300,8 +300,3 @@ bash scripts/arreter_pile.sh
 | Panneaux « No data » | 10.10 |
 | Port occupé | 10.13 |
 
-## 7. Ce qui a été vérifié
-
-Exécuté lors de la génération : compilation, 40 tests, sept laboratoires et cinq corrigés en ligne de commande, génération et contrôle du dashboard, analyse YAML et cohérence de Compose, syntaxe Bash, générateur de scénarios contre un serveur HTTP simulé. Les tests et les laboratoires ont tourné contre des **substituts** du SDK OpenTelemetry, pas contre le vrai SDK.
-
-**Non exécuté** : le vrai SDK, Flask, Docker, Tempo, Alloy, Grafana. Points à confirmer à la première exécution : comportement exact du SDK (format de `exception.type`, description du statut), acceptation de `tempo.yaml`, rendu du dashboard, existence des tags d'images. Détail dans `docs/RAPPORT_VERIFICATION.md` et au chapitre 13 du support.
