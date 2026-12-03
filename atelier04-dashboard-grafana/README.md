@@ -278,8 +278,3 @@ bash scripts/arreter_pile.sh
 | Modification non enregistrée | 10.12 |
 | Port occupé, pile de l'atelier 03 active | 10.13 |
 
-## 7. Ce qui a été vérifié
-
-Exécuté lors de la génération : compilation, 23 tests (générateur, validateur, corrigés), génération et validation du dashboard, analyse YAML et cohérence de Compose, syntaxe Bash, générateur de trafic et vérificateur de métriques contre des serveurs HTTP simulés.
-
-**Non exécuté** : Docker, Tempo, Alloy, Grafana, OpenTelemetry, Flask, et donc le rendu réel du dashboard. Points à confirmer à la première exécution : acceptation de `tempo.yaml` par Tempo 2.9.0, nom du champ de requête de métriques dans le JSON, substitution de `${var:pipe}` avec « All », existence des tags d'images. Détail dans `docs/RAPPORT_VERIFICATION.md` et au chapitre 13 du support.
